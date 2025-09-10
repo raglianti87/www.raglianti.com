@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gianfranco Raglianti — v7h</title>
+  <meta name="description" content="Sitio personal de Gianfranco Raglianti.">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Text&family=Prata&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#fffaf3; --ink:#1f1d1b; --muted:#5a5752;
+      --terracotta:#d6672d; --terracotta-dark:#b94f1e;
+      --olive:#7a8b74; --teal:#1f6d6d; --linkedin:#0A66C2; --imdb:#F5C518;
+      --card:#ffffff; --radius:26px;
+      --shadow:0 24px 44px rgba(0,0,0,.12), 0 6px 12px rgba(0,0,0,.06);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;background:var(--bg);color:var(--ink);
+      font:18px/1.72 "DM Serif Text",serif;
+      display:flex;align-items:center;justify-content:center;padding:40px
+    }
+    .wrap{max-width:880px;width:100%}
+    .card{background:var(--card);border-radius:var(--radius);padding:42px 46px;box-shadow:var(--shadow);border:1px solid rgba(0,0,0,.06)}
+    .header{display:flex;gap:24px;align-items:center}
+    @media (max-width:720px){.header{flex-direction:column;text-align:center}}
+    .avatar{width:124px;height:124px;border-radius:50%;object-fit:cover;border:5px solid #fff;outline:3px solid var(--terracotta);box-shadow:0 10px 22px rgba(0,0,0,.12)}
+    h1{font-family:"Prata",serif;font-size:58px;line-height:1.03;margin:0 0 12px;color:var(--terracotta-dark);letter-spacing:.4px}
+    .bio{margin:0;padding:0;list-style:none}
+    .bio li{margin:10px 0;color:var(--muted);font-size:18px}
+    .bio strong{color:var(--ink)}
+    .bio a{color:var(--teal);text-decoration:none;border-bottom:1px dashed rgba(31,109,109,.45);font-weight:700}
+    .bio a:hover{border-bottom-color:transparent}
+    .pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+    .pill{display:inline-flex;align-items:center;justify-content:center;padding:9px 14px;font-size:15.5px;font-weight:600;border-radius:999px;background:#fff;color:#3b3835;border:1px solid rgba(122,139,116,.45);min-height:36px;box-shadow:0 1px 0 rgba(255,255,255,.6) inset}
+    .links{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:26px}
+    .btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#fff;background:var(--terracotta);padding:14px 18px;border-radius:999px;box-shadow:0 10px 22px rgba(214,103,45,.26);font-weight:700}
+    .btn:hover{filter:brightness(1.06)}
+    .btn svg{width:20px;height:20px}
+    .icon{width:44px;height:44px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;background:#fff;border:1px solid rgba(0,0,0,.06);box-shadow:0 8px 18px rgba(0,0,0,.08);transition:transform .1s ease,box-shadow .1s ease;text-decoration:none}
+    .icon:hover{transform:translateY(-1px);box-shadow:0 12px 20px rgba(0,0,0,.15)}
+    .icon.ig svg{fill:var(--terracotta)}
+    .icon.li svg{fill:var(--linkedin)}
+    .icon.imdb{
+      width:66px; height:44px; border-radius:9px;
+      background:var(--imdb);
+      display:inline-flex; align-items:center; justify-content:center;
+      font-weight:700; color:#000; font-size:17px;
+      font-family:"DM Serif Text", serif;
+      box-shadow:0 8px 18px rgba(0,0,0,.14);
+      text-decoration:none;
+    }
+    .contact{margin-top:20px;color:var(--muted);text-align:center}
+    .contact a{color:var(--teal);font-weight:700;text-decoration:none;border-bottom:1px dashed rgba(31,109,109,.45)}
+    .contact a:hover{border-bottom-color:transparent}
+    footer{margin-top:18px;color:#7a756e;font-size:13px;text-align:center}
+    hr{border:none;border-top:1px solid rgba(0,0,0,.07);margin:26px 0}
+    .center{display:flex;align-items:center;justify-content:center;min-height:220px;color:#7a756e}
+    .badge{display:inline-block;padding:.35rem .6rem;border:1px dashed #b9b3ab;border-radius:999px;color:#6d675f;background:#fff8ef}
+  </style>
+</head>
+
+<body>
+  <main class="wrap">
+    <section class="card center">
+      <span class="badge">En construcción</span>
+    </section>
+  </main>
+</body>
+</html>
