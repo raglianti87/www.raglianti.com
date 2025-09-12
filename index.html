@@ -125,12 +125,69 @@ main.wrap {
     }
 
     /* ⬆️ Escritorio: cabecera en fila y más aire */
-    @media (min-width:900px){
-      .header{flex-direction:row;align-items:center;text-align:left;gap:24px}
-      .card{padding:42px 46px}
-      .avatar{width:124px;height:124px}
-      .links{grid-template-columns:repeat(4,auto)}
-    }
+    @media (min-width:900px)/* === FIX RESPONSIVE AVATAR + LAYOUT === */
+
+/* Cabecera apilada en móvil */
+.header{
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+  align-items:center;
+  text-align:center;
+}
+
+/* Avatar circular, sin bordes internos, tamaño controlado */
+.avatar{
+  width: clamp(96px, 28vw, 124px);
+  height: clamp(96px, 28vw, 124px);
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  border: 5px solid #fff;               /* borde externo */
+  outline: 3px solid var(--terracotta);  /* aro terracota */
+  box-shadow: 0 10px 22px rgba(0,0,0,.12);
+}
+
+/* Título fluido (evita que se haga gigante en móvil) */
+h1{
+  font-family: "Prata", serif;
+  font-size: clamp(26px, 6.5vw, 58px);
+  line-height: 1.05;
+  margin: 0 0 8px;
+  color: var(--terracotta-dark);
+  letter-spacing: .3px;
+}
+
+/* Enlaces: una columna en móvil */
+.links{
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 20px;
+  justify-items: center;
+}
+
+/* --- Desktop (≥900px): restaura la fila en la cabecera y grilla de iconos) --- */
+@media (min-width: 900px){
+  .header{
+    flex-direction: row;
+    align-items: center;
+    text-align: left;
+    gap: 24px;
+  }
+  .avatar{
+    width: 124px;
+    height: 124px;
+  }
+  h1{
+    font-size: 58px;
+  }
+  .links{
+    grid-template-columns: repeat(4, auto);
+    gap: 14px;
+  }
+}
+
   </style>
 </head>
 <body>
