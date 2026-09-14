@@ -1,242 +1,261 @@
 <!doctype html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Gianfranco Raglianti — v7h-responsive</title>
-  <meta name="description" content="Landing de Gianfranco Raglianti.">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Text&family=Prata&display=swap" rel="stylesheet">
-  <style>
-    :root{
-      --bg:#fffaf3; --ink:#1f1d1b; --muted:#5a5752;
-      --terracotta:#d6672d; --terracotta-dark:#b94f1e;
-      --olive:#7a8b74; --teal:#1f6d6d; --linkedin:#0A66C2; --imdb:#F5C518;
-      --card:#ffffff; --radius:26px;
-      --shadow:0 24px 44px rgba(0,0,0,.12), 0 6px 12px rgba(0,0,0,.06);
-    }
-
-    *{box-sizing:border-box}
-    html,body{height:100%}
-    /* Base mobile-first */
-    body{
-  margin:0;
-  background:var(--bg);
-  color:var(--ink);
-  font:16.5px/1.7 "DM Serif Text",serif;
-  display:flex;
-  justify-content:center;
-  padding:22px;
-  min-height:100vh;
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gianfranco Raglianti</title>
+<meta name="description" content="Gianfranco Raglianti, abogado de la Universidad de Chile. Medio ambiente y economía circular, asuntos públicos y regulatorios, corporativo y compliance, entretenimiento y propiedad intelectual.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&display=swap">
+<style>
+:root{
+  --paper:#F5F2EA;
+  --ink:#1A1A18;
+  --muted:#75726A;
+  --soft:#46443F;
+  --rule:#DFDBD0;
+  --accent:#10302B;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --sans:"Instrument Sans",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
 }
-
-main.wrap {
-  margin-top: 40px;   /* agrega aire arriba */
-  margin-bottom: 40px;
-}
-
-    .wrap{max-width:880px;width:100%}
-    .card{
-      background:var(--card);border-radius:var(--radius);
-      padding:22px;
-      box-shadow:var(--shadow);border:1px solid rgba(0,0,0,.06)
-    }
-
-    /* Header apilado en móvil */
-    .header{display:flex;flex-direction:column;gap:18px;align-items:center;text-align:center}
-
-    /* Imagen con dimensiones explícitas para evitar “saltos” */
-.avatar{
-  width:108px;
-  height:108px;
-  border-radius:50%;
-  object-fit:cover;
-  border:5px solid #fff;
-  outline:3px solid var(--terracotta);
-  box-shadow:0 10px 22px rgba(0,0,0,.12);
-}
-
-    /* Título fluido con clamp() */
-    h1{
-      font-family:"Prata",serif;
-      font-size:clamp(28px,7vw,58px);
-      line-height:1.05;margin:0 0 8px;color:var(--terracotta-dark);
-      letter-spacing:.3px
-    }
-
-    .bio{margin:0;padding:0;list-style:none}
-    .bio li{margin:10px 0;color:var(--muted);font-size:1rem}
-    .bio strong{color:var(--ink)}
-    .bio a{color:var(--teal);text-decoration:none;border-bottom:1px dashed rgba(31,109,109,.45);font-weight:700}
-    .bio a:hover{border-bottom-color:transparent}
-
-    .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;justify-content:center}
-    .pill{
-      display:inline-flex;align-items:center;justify-content:center;
-      padding:8px 12px;font-size:.95rem;font-weight:600;border-radius:999px;
-      background:#fff;color:#3b3835;border:1px solid rgba(122,139,116,.45);
-      min-height:36px;box-shadow:0 1px 0 rgba(255,255,255,.6) inset
-    }
-
-    /* Enlaces principales: columnas en móvil, fila en escritorio */
-    .links{
-      display:grid;grid-template-columns:1fr;gap:12px;margin-top:20px;
-      justify-items:center
-    }
-
-    /* Botón principal con área táctil grande */
-    .btn{
-      display:inline-flex;align-items:center;gap:10px;text-decoration:none;
-      color:#fff;background:var(--terracotta);
-      padding:14px 18px;border-radius:999px;
-      box-shadow:0 10px 22px rgba(214,103,45,.26);font-weight:700;
-      min-height:48px
-    }
-    .btn:hover{filter:brightness(1.06)}
-    .btn svg{width:20px;height:20px}
-
-    /* Iconos redondos con área táctil suficiente */
-    .icon{
-      width:48px;height:48px;border-radius:999px;display:inline-flex;
-      align-items:center;justify-content:center;background:#fff;
-      border:1px solid rgba(0,0,0,.06);box-shadow:0 8px 18px rgba(0,0,0,.08);
-      transition:transform .1s ease,box-shadow .1s ease;text-decoration:none
-    }
-    .icon:hover{transform:translateY(-1px);box-shadow:0 12px 20px rgba(0,0,0,.15)}
-    .icon.ig svg{fill:var(--terracotta)}
-    .icon.li svg{fill:var(--linkedin)}
-    .icon.imdb{
-      width:66px;height:48px;border-radius:9px;background:var(--imdb);
-      display:inline-flex;align-items:center;justify-content:center;
-      font-weight:700;color:#000;font-size:17px;font-family:"DM Serif Text",serif;
-      box-shadow:0 8px 18px rgba(0,0,0,.14);text-decoration:none
-    }
-
-    .contact{margin-top:18px;color:var(--muted);text-align:center}
-    .contact a{color:var(--teal);font-weight:700;text-decoration:none;border-bottom:1px dashed rgba(31,109,109,.45)}
-    .contact a:hover{border-bottom-color:transparent}
-    footer{margin-top:14px;color:#7a756e;font-size:13px;text-align:center}
-    hr{border:none;border-top:1px solid rgba(0,0,0,.07);margin:20px 0}
-
-    /* ⬆️ Mejores layouts a partir de 640px (tablets en horizontal) */
-    @media (min-width:640px){
-      body{padding:34px}
-      .card{padding:28px}
-      .links{grid-template-columns:repeat(4,auto);gap:14px}
-    }
-
-    /* ⬆️ Escritorio: cabecera en fila y más aire */
-    @media (min-width:900px)/* === FIX RESPONSIVE AVATAR + LAYOUT === */
-
-/* Cabecera apilada en móvil */
-.header{
-  display:flex;
-  flex-direction:column;
-  gap:18px;
-  align-items:center;
-  text-align:center;
-}
-
-/* Avatar circular, sin bordes internos, tamaño controlado */
-.avatar{
-  width: clamp(96px, 28vw, 124px);
-  height: clamp(96px, 28vw, 124px);
-  border-radius: 50%;
-  object-fit: cover;
-  display: block;
-  border: 5px solid #fff;               /* borde externo */
-  outline: 3px solid var(--terracotta);  /* aro terracota */
-  box-shadow: 0 10px 22px rgba(0,0,0,.12);
-}
-
-/* Título fluido (evita que se haga gigante en móvil) */
-h1{
-  font-family: "Prata", serif;
-  font-size: clamp(26px, 6.5vw, 58px);
-  line-height: 1.05;
-  margin: 0 0 8px;
-  color: var(--terracotta-dark);
-  letter-spacing: .3px;
-}
-
-/* Enlaces: una columna en móvil */
-.links{
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 12px;
-  margin-top: 20px;
-  justify-items: center;
-}
-
-/* --- Desktop (≥900px): restaura la fila en la cabecera y grilla de iconos) --- */
-@media (min-width: 900px){
-  .header{
-    flex-direction: row;
-    align-items: center;
-    text-align: left;
-    gap: 24px;
-  }
-  .avatar{
-    width: 124px;
-    height: 124px;
-  }
-  h1{
-    font-size: 58px;
-  }
-  .links{
-    grid-template-columns: repeat(4, auto);
-    gap: 14px;
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#14150F;
+    --ink:#EAE7DD;
+    --muted:#95928A;
+    --soft:#C4C0B5;
+    --rule:#2C2D26;
+    --accent:#9FC1AE;
   }
 }
+:root[data-theme="dark"]{
+  --paper:#14150F;
+  --ink:#EAE7DD;
+  --muted:#95928A;
+  --soft:#C4C0B5;
+  --rule:#2C2D26;
+  --accent:#9FC1AE;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:15.5px;line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+.page{max-width:660px;margin:0 auto;padding:11vh 30px 12vh;display:flex;flex-direction:column;gap:42px}
+@media(max-width:640px){.page{padding:7vh 22px 9vh;gap:34px}}
 
-  </style>
+/* --- banner --- */
+.banner{display:flex;flex-direction:column;gap:16px}
+.banner svg{display:block;width:100%;max-width:430px;height:auto;color:var(--ink)}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.eyebrow{
+  margin:0;font-size:11px;font-weight:500;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--muted);
+}
+.rule{height:1px;background:var(--rule);border:0;margin:0}
+
+/* --- perfil --- */
+.lede{margin:0;max-width:58ch;font-family:var(--serif);font-size:19px;font-weight:300;line-height:1.55;color:var(--ink)}
+
+/* --- filas --- */
+.rows{display:flex;flex-direction:column;gap:34px}
+.row{display:grid;grid-template-columns:132px 1fr;gap:20px;align-items:baseline}
+@media(max-width:620px){.row{grid-template-columns:1fr;gap:10px}}
+.label{font-size:10.5px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);padding-top:.3em}
+@media(max-width:620px){.label{padding-top:0}}
+.row p{margin:0}
+
+/* áreas de práctica */
+.areas{display:flex;flex-direction:column;gap:26px}
+.area h2{margin:0 0 5px;font-family:var(--serif);font-weight:400;font-size:18px;letter-spacing:-.005em}
+.area p{color:var(--soft);max-width:56ch;font-size:15px}
+
+/* listas */
+.items{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.items li{max-width:52ch}
+.items .sub{display:block;color:var(--muted);font-size:13.5px}
+.plain{color:var(--soft);max-width:56ch}
+.plain+.plain{margin-top:.6em}
+.small{font-size:13.5px;color:var(--muted)}
+.items.compact{gap:9px;font-size:14.5px}
+.items.compact .sub{font-size:13px}
+
+/* enlaces */
+a{color:inherit;text-decoration:none}
+.rows a,.contact a{
+  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;
+  text-decoration-color:var(--rule);
+  transition:color .18s ease,text-decoration-color .18s ease;
+}
+.rows a:hover,.contact a:hover{color:var(--accent);text-decoration-color:var(--accent)}
+
+/* pie */
+.portrait{
+  width:82px;height:82px;margin-bottom:6px;border-radius:50%;
+  object-fit:cover;display:block;
+  opacity:.66;filter:grayscale(.7) contrast(1.02);
+  box-shadow:0 0 0 1px var(--rule);
+  transition:opacity .45s ease,filter .45s ease;
+}
+.portrait:hover,.portrait:focus{opacity:1;filter:grayscale(0) contrast(1.03)}
+@media(prefers-reduced-motion:reduce){.portrait{transition:none}}
+@media(hover:none){.portrait{opacity:.85;filter:grayscale(.4)}}
+.contact{margin:0;font-family:var(--serif);font-size:19px;font-weight:300}
+.contact em{font-style:italic;color:var(--muted);font-size:16px}
+.social{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.social a{padding-bottom:3px;border-bottom:1px solid transparent;transition:color .18s,border-color .18s}
+.social a:hover{color:var(--ink);border-color:var(--accent)}
+.copy{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+
+
+/* desplegables */
+details.more{border-top:1px solid var(--rule);padding-top:14px}
+details.more+details.more{margin-top:14px}
+details.more summary{
+  list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:10px;
+  font-size:13.5px;letter-spacing:.02em;color:var(--ink);
+}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::after{
+  content:"+";color:var(--muted);font-size:15px;line-height:1;
+  transition:transform .25s ease,color .25s ease;
+}
+details.more[open] summary::after{content:"–"}
+details.more summary:hover{color:var(--accent)}
+details.more .inner{padding-top:12px;display:flex;flex-direction:column;gap:10px}
+details.more .inner p{color:var(--soft);max-width:56ch;font-size:14.5px}
+.link-out{font-size:13.5px}
+
+/* entrada */
+.fade{opacity:0;transform:translateY(8px);animation:rise .7s cubic-bezier(.2,.6,.2,1) forwards}
+.fade:nth-child(1){animation-delay:.05s}.fade:nth-child(2){animation-delay:.13s}
+.fade:nth-child(3){animation-delay:.21s}.fade:nth-child(4){animation-delay:.29s}
+.fade:nth-child(5){animation-delay:.37s}.fade:nth-child(6){animation-delay:.45s}
+@keyframes rise{to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.fade{animation:none;opacity:1;transform:none}}
+</style>
 </head>
 <body>
-  <main class="wrap">
-    <section class="card">
-      <div class="header">
-        <!-- Reemplaza assets/foto.jpg por tu imagen real -->
-        <img class="avatar" src="assets/foto.jpg" alt="Foto de Gianfranco Raglianti">
-        <div>
-          <h1>Gianfranco Raglianti</h1>
-          <ul class="bio" aria-label="Perfil y roles">
-            <li><strong>Abogado.</strong> Universidad de Chile</li>
-            <li>
-              <div class="pills" aria-label="Áreas de práctica">
-                <span class="pill">Derecho ambiental</span>
-                <span class="pill">Regulatorio</span>
-                <span class="pill">Corporativo</span>
-                <span class="pill">Propiedad intelectual</span>
-              </div>
-            </li>
-            <li><strong>Presidente.</strong> <a href="/fundacion/" target="_self" rel="noopener">Fundación C.I. Cultura</a></li>
-            <li><strong>Productor & Conductor.</strong> Podcast “En la Caja”</li>
-            <li><strong><a href="/obras/" target="_self" rel="noopener">Obras audiovisuales.</a></strong></li>
-          </ul>
+<main class="page">
+
+  <header class="banner fade">
+    <h1>Gianfranco Raglianti</h1>
+    <img class="portrait" src="data:image/jpeg;base64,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" alt="Gianfranco Raglianti">
+    <svg role="img" aria-label="Raglianti" xmlns="http://www.w3.org/2000/svg" viewBox="-107.2 -1527.2 15420.4 2331.2" fill="currentColor"><g transform="scale(1,-1)"><path transform="translate(0.0,0)" d="M761.4000244140625 616.4000244140625 784.7999877929688 523.9000244140625 815.9000244140625 462.70001220703125 848.7000122070312 403.70001220703125 883.0999755859375 347.0 919.0 292.6000061035156 956.2999877929688 240.39999389648438 995.0999755859375 190.39999389648438 1035.199951171875 142.5 1076.5999755859375 96.80000305175781 1119.300048828125 53.20000076293945 1163.0999755859375 11.600000381469727 1208.0999755859375 -27.899999618530273 1254.0999755859375 -65.5 1301.0999755859375 -101.0999984741211 1349.0999755859375 -134.8000030517578 1397.9000244140625 -166.60000610351562 1447.5999755859375 -196.60000610351562 1498.0999755859375 -224.8000030517578 1549.300048828125 -251.1999969482422 1601.0999755859375 -276.0 1653.5999755859375 -299.1000061035156 1706.699951171875 -320.6000061035156 1760.300048828125 -340.5 1814.4000244140625 -358.8999938964844 1868.9000244140625 -375.79998779296875 1923.800048828125 -391.20001220703125 1979.0 -405.20001220703125 2034.5 -417.8999938964844 2090.300048828125 -429.20001220703125 2146.199951171875 -439.29998779296875 2202.39990234375 -448.1000061035156 2258.60009765625 -455.70001220703125 2314.89990234375 -462.1000061035156 2371.199951171875 -467.3999938964844 2427.5 -471.6000061035156 2483.699951171875 -474.79998779296875 2539.800048828125 -476.8999938964844 2595.699951171875 -478.1000061035156 2651.39990234375 -478.29998779296875 2706.89990234375 -477.6000061035156 2762.0 -476.0 2816.800048828125 -473.6000061035156 2871.199951171875 -470.3999938964844 2925.199951171875 -466.5 2978.699951171875 -461.79998779296875 3031.699951171875 -456.5 3084.0 -450.5 3135.800048828125 -443.79998779296875 3186.800048828125 -436.6000061035156 3237.199951171875 -428.8999938964844 3286.800048828125 -420.70001220703125 3335.60009765625 -411.8999938964844 3383.5 -402.79998779296875 3430.5 -393.20001220703125 3476.60009765625 -383.29998779296875 3521.60009765625 -373.1000061035156 3565.60009765625 -362.5 3608.60009765625 -351.79998779296875 3650.39990234375 -340.79998779296875 3691.0 -329.6000061035156 3730.300048828125 -318.29998779296875 3768.39990234375 -306.79998779296875 3805.199951171875 -295.3999938964844 3840.60009765625 -283.8999938964844 3830.199951171875 -252.10000610351562 3795.10009765625 -263.20001220703125 3758.60009765625 -274.1000061035156 3720.800048828125 -284.8999938964844 3681.699951171875 -295.5 3641.300048828125 -305.8999938964844 3599.699951171875 -316.0 3557.0 -325.79998779296875 3513.199951171875 -335.3999938964844 3468.39990234375 -344.5 3422.60009765625 -353.29998779296875 3375.89990234375 -361.70001220703125 3328.300048828125 -369.6000061035156 3279.800048828125 -377.1000061035156 3230.60009765625 -384.0 3180.60009765625 -390.3999938964844 3130.0 -396.20001220703125 3078.699951171875 -401.29998779296875 3026.89990234375 -405.8999938964844 2974.5 -409.70001220703125 2921.699951171875 -412.79998779296875 2868.39990234375 -415.20001220703125 2814.699951171875 -416.70001220703125 2760.800048828125 -417.5 2706.5 -417.3999938964844 2652.10009765625 -416.3999938964844 2597.5 -414.5 2542.699951171875 -411.6000061035156 2487.89990234375 -407.79998779296875 2433.10009765625 -402.8999938964844 2378.300048828125 -397.0 2323.60009765625 -389.8999938964844 2269.10009765625 -381.79998779296875 2214.699951171875 -372.5 2160.60009765625 -362.1000061035156 2106.800048828125 -350.3999938964844 2053.39990234375 -337.5 2000.300048828125 -323.3999938964844 1947.699951171875 -307.8999938964844 1895.5999755859375 -291.1000061035156 1844.0999755859375 -272.8999938964844 1793.0999755859375 -253.39999389648438 1742.9000244140625 -232.39999389648438 1693.300048828125 -210.0 1644.5 -186.10000610351562 1596.5 -160.8000030517578 1549.300048828125 -133.89999389648438 1503.0 -105.5 1457.699951171875 -75.4000015258789 1413.4000244140625 -43.79999923706055 1370.0 -10.600000381469727 1327.800048828125 24.399999618530273 1286.5999755859375 61.0 1246.5999755859375 99.30000305175781 1207.800048828125 139.39999389648438 1170.199951171875 181.3000030517578 1133.9000244140625 225.0 1098.9000244140625 270.6000061035156 1065.199951171875 318.1000061035156 1032.9000244140625 367.5 1002.0 419.0 972.5999755859375 472.3999938964844 944.7000122070312 527.9000244140625 918.2999877929688 585.5 887.4949340820312 616.3051147460938Q860.7266845703125 649.185302734375 826.5 666.5Q793.8042602539062 683.0402221679688 747.2001342773438 688.63134765625Q834.079345703125 707.484619140625 895.5 747.0Q967.0 793.0 1003.5 861.5Q1040.0 930.0 1040.0 1015.0Q1040.0 1111.0 994.0 1187.5Q948.0 1264.0 845.5 1308.0Q743.0 1352.0 572.0 1352.0H81.0V1317.0L255.0 1280.0V72.0L81.0 36.0V0.0H552.0V36.0L367.0 72.0V652.0H643.0Q701.0 652.0 736.0 634.0Q749.358154296875 627.130126953125 761.4053344726562 616.4000244140625ZM617.0 722.0H367.0V1282.0H502.0Q661.0 1282.0 752.5 1249.5Q844.0 1217.0 883.0 1155.0Q922.0 1093.0 922.0 1006.0Q922.0 864.0 837.0 793.0Q752.0 722.0 617.0 722.0Z"/><path transform="translate(1802.0,0)" d="M379 528V597H999V528ZM1245 72 1414 36V0H948V36L1127 72L653 1259H694L241 72L414 36V0H-5V36L164 72L669 1370H721Z"/><path transform="translate(3767.0,0)" d="M1259 141 1317 93V82Q1253 51 1176.5 28.0Q1100 5 1015.0 -7.5Q930 -20 842 -20Q683 -20 548.5 25.5Q414 71 314.0 159.0Q214 247 158.5 376.0Q103 505 103 672Q103 888 192.5 1045.0Q282 1202 448.0 1287.0Q614 1372 844 1372Q930 1372 1008.5 1358.0Q1087 1344 1173 1315L1113 1317L1193 1404H1215L1271 958L1228 952L1092 1277L1178 1188Q1076 1249 989.0 1275.5Q902 1302 799 1302Q662 1302 555.5 1264.0Q449 1226 375.0 1151.0Q301 1076 262.5 966.0Q224 856 224 711Q223 494 304.0 345.5Q385 197 524.5 121.0Q664 45 840 44Q904 44 970.5 55.5Q1037 67 1094.5 89.0Q1152 111 1186 140L1148 63V538L936 576V612H1394V576L1259 540Z"/><path transform="translate(5786.0,0)" d="M1048 -54H1022L943 0H303V70H1010L926 38L1087 376L1126 369ZM367 1280V0H81V36L255 72V1280L81 1317V1352H541V1317Z"/><path transform="translate(7510.0,0)" d="M541 36V0H81V36L255 72V1280L81 1317V1352H541V1317L367 1280V72Z"/><path transform="translate(8692.0,0)" d="M379 528V597H999V528ZM1245 72 1414 36V0H948V36L1127 72L653 1259H694L241 72L414 36V0H-5V36L164 72L669 1370H721Z"/><path transform="translate(10657.0,0)" d="M259 72V1272L76 1317V1352H374L1248 126L1205 73V1280L1026 1317V1352H1451V1317L1277 1280V-18H1220L301 1264L331 1284V72L510 36V0H85V36Z"/><path transform="translate(12737.0,0)" d="M588 1322H699V72L875 36V0H412V36L588 72ZM1147 1282H140L205 1301L90 985L48 990L96 1420H121L214 1339L155 1352H1134L1073 1339L1166 1420H1191L1239 990L1196 985L1082 1301Z"/><path transform="translate(14584.0,0)" d="M541 36V0H81V36L255 72V1280L81 1317V1352H541V1317L367 1280V72Z"/></g></svg>
+    <p class="eyebrow">Gianfranco Raglianti · Abogado · Santiago de Chile</p>
+  </header>
+
+  <hr class="rule fade">
+
+  <p class="lede fade">Abogado de la Universidad de Chile. Su trayectoria se ha desarrollado, en paralelo, en dos
+    vertientes: la regulación y el medio ambiente, por una parte, y la asesoría jurídica a las industrias creativas,
+    por otra. Ha ejercido en el sector público, en estudios de abogados, en gerencias corporativas y como consultor
+    de empresas y asociaciones gremiales.</p>
+
+  <section class="rows fade">
+
+    <div class="row">
+      <div class="label">Áreas de práctica</div>
+      <div class="areas">
+
+        <div class="area">
+          <h2>Medio ambiente y economía circular</h2>
+          <p>Cumplimiento ambiental, evaluación de impacto ambiental y procedimientos sancionatorios ante la
+            Superintendencia del Medio Ambiente. En materia de Ley REP ha estado en los dos extremos de la norma:
+            participó en la redacción de los decretos que la implementan desde el Ministerio del Medio Ambiente y
+            después ha participado en la constitución, puesta en marcha y operación de sistemas colectivos de
+            gestión, liderando sus áreas legales. Ejerció también la gerencia regional de sustentabilidad de
+            una importante empresa de envases y embalajes, con responsabilidad sobre Chile y Uruguay.</p>
         </div>
+
+        <div class="area">
+          <h2>Asuntos públicos y regulatorios</h2>
+          <p>Seguimiento de la agenda legislativa y regulatoria, gestión de intereses y relacionamiento con
+            ministerios, servicios públicos y municipios. Ha conducido comités gremiales de asuntos públicos y
+            procesos de incidencia normativa en industrias sujetas a regulación ambiental.</p>
+        </div>
+
+        <div class="area">
+          <h2>Corporativo y compliance</h2>
+          <p>Estructuras societarias y de gobernanza, negociación y administración de contratos, modelos de
+            prevención de delitos y procedimientos internos de cumplimiento. Ha ejercido como gerente legal y como
+            contralor y oficial de cumplimiento.</p>
+        </div>
+
+        <div class="area">
+          <h2>Entretenimiento y propiedad intelectual</h2>
+          <p>Asesoría a productoras audiovisuales, artistas y proyectos culturales en contratación, estructuración
+            de producciones y gestión de derechos. Ha negociado acuerdos con plataformas de streaming, canales de
+            televisión, coproductores internacionales y equipos artísticos y técnicos. Además, dirigió las
+            operaciones de la filial mexicana de una destacada productora nacional, radicándose en Ciudad de
+            México.</p>
+        </div>
+
       </div>
+    </div>
 
-      <hr>
-
-      <div class="links" aria-label="Enlaces principales">
-        <a class="btn" href="https://open.spotify.com/show/3UOZSxRBkGgXWh6Xe09Fot" target="_blank" rel="noopener" aria-label="Escuchar En la Caja en Spotify">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M4 13a1 1 0 0 1-1-1V8a1 1 0 1 1 2 0v4a1 1 0 0 1-1 1Zm4 3a1 1 0 0 1-1-1V6a1 1 0 1 1 2 0v9a1 1 0 0 1-1 1Zm4-1a1 1 0 0 1-1-1V8a1 1 0 1 1 2 0v6a1 1 0 0 1-1 1Zm4 3a1 1 0 0 1-1-1V5a1 1 0 1 1 2 0v12a1 1 0 0 1-1 1Zm4-4a1 1 0 0 1-1-1V8a1 1 0 1 1 2 0v4a1 1 0 0 1-1 1Z"/>
-          </svg>
-          <span>En la Caja</span>
-        </a>
-        <a class="icon ig" href="https://instagram.com/raglianti" target="_blank" rel="noopener" aria-label="Instagram">
-          <svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2.5A2.5 2.5 0 1 0 12 15a2.5 2.5 0 0 0 0-5ZM18 6.75a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Z"/></svg>
-        </a>
-        <a class="icon li" href="https://www.linkedin.com/in/gianfranco-raglianti-borbolla/" target="_blank" rel="noopener" aria-label="LinkedIn">
-          <svg viewBox="0 0 24 24"><path d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5ZM0 8h5v16H0V8Zm7.5 0H12v2.2h.06c.63-1.2 2.17-2.47 4.47-2.47 4.78 0 5.66 3.15 5.66 7.25V24h-5v-6.9c0-1.64-.03-3.75-2.28-3.75-2.28 0-2.63 1.78-2.63 3.62V24h-5V8Z"/></svg>
-        </a>
-        <a class="icon imdb" href="https://www.imdb.com/es-es/name/nm3884953/" target="_blank" rel="noopener" aria-label="IMDb">IMDb</a>
+    <div class="row">
+      <div class="label">Más</div>
+      <div>
+        <details class="more">
+          <summary>Formación académica</summary>
+          <div class="inner">
+            <p>Abogado y Licenciado en Ciencias Jurídicas y Sociales, Universidad de Chile. Distinción máxima.</p>
+            <p class="small" style="margin-top:2px">Formación complementaria</p>
+            <ul class="items compact">
+              <li>Derecho corporativo y compliance <span class="sub">Universidad de los Andes, 2026</span></li>
+              <li>Gestión de conflictos, negociación y mediación <span class="sub">PUCV, 2024</span></li>
+              <li>Valorización y gestión de activos de propiedad intelectual para las industrias creativas
+                <span class="sub">Universidad de Concepción, 2021</span></li>
+              <li>Producción ejecutiva de cine y televisión <span class="sub">UCSC, 2018</span></li>
+              <li>Políticas públicas <span class="sub">UC, 2017</span></li>
+              <li>Escritura crítica <span class="sub">UDP, 2012</span></li>
+            </ul>
+          </div>
+        </details>
+        <details class="more">
+          <summary>Currículum</summary>
+          <div class="inner">
+            <p>Escríbeme y te lo envío:
+              <a href="mailto:gianfranco@raglianti.com?subject=Solicitud%20de%20curr%C3%ADculum">gianfranco@raglianti.com</a>.</p>
+          </div>
+        </details>
       </div>
+    </div>
 
-      <p class="contact">Contacto: <a href="mailto:gianfranco@raglianti.com">gianfranco@raglianti.com</a></p>
-      <footer>© <span id="y"></span> Gianfranco Raglianti</footer>
-    </section>
-  </main>
-  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+    <div class="row">
+      <div class="label">También</div>
+      <div>
+        <ul class="items">
+          <li>Fundador y presidente de Fundación C.I. Cultura</li>
+          <li>Dirección, guion, producción audiovisual y asesorías jurídicas
+            <span class="sub"><a href="https://www.imdb.com/name/nm3884953/" target="_blank" rel="noopener">Filmografía en IMDb</a></span></li>
+          <li>Conductor y productor del podcast
+            <a href="https://open.spotify.com/show/3UOZSxRBkGgXWh6Xe09Fot" target="_blank" rel="noopener">En la Caja</a></li>
+        </ul>
+      </div>
+    </div>
+
+  </section>
+
+  <hr class="rule fade">
+
+  <footer class="banner fade" style="gap:24px">
+    <p class="contact"><em>Contacto:</em> <a href="mailto:gianfranco@raglianti.com">gianfranco@raglianti.com</a></p>
+    <nav class="social" aria-label="Enlaces">
+      <a href="https://www.linkedin.com/in/gianfranco-raglianti-borbolla" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://substack.com/@gianfrancoraglianti" target="_blank" rel="noopener">Substack</a>
+      <a href="https://instagram.com/raglianti" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.imdb.com/name/nm3884953/" target="_blank" rel="noopener">IMDb</a>
+      <a href="https://open.spotify.com/show/3UOZSxRBkGgXWh6Xe09Fot" target="_blank" rel="noopener">En la Caja</a>
+    </nav>
+    <p class="copy">© 2026 Gianfranco Raglianti</p>
+  </footer>
+
+</main>
 </body>
 </html>
